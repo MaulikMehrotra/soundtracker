@@ -1,0 +1,10 @@
+sounddevice
+numpy
+scipy
+webrtcvad
+whisper
+tensorflow
+tensorflow-hub
+librosa
+matplotlib
+pydub
