@@ -3,8 +3,8 @@ numpy
 scipy
 webrtcvad
 whisper
-tensorflow
-tensorflow-hub
+tensorflow>=2.15,<2.21
+tensorflow-hub>=0.16
 librosa
 matplotlib
 pydub

@@ -1,11 +1,28 @@
+import os
+
+import numpy as np
 import tensorflow as tf
 import tensorflow_hub as hub
-import numpy as np
+
 from audio_utils import SAMPLE_RATE
 
-# Load YAMNet model for sound classification
+YAMNET_URL = "https://tfhub.dev/google/yamnet/1"
+
+
+def load_yamnet():
+    try:
+        return hub.load(YAMNET_URL)
+    except ValueError as e:
+        if "incompatible/unknown type" in str(e):
+            cache_dir = os.path.join(os.environ.get("TEMP", "/tmp"), "tfhub_modules")
+            raise RuntimeError(
+                f"YAMNet cache may be corrupted. Delete {cache_dir} and restart."
+            ) from e
+        raise
+
+
 print("Loading YAMNet model...")
-model = hub.load('https://tfhub.dev/google/yamnet/1')
+model = load_yamnet()
 
 def classify_sound(audio):
     """
